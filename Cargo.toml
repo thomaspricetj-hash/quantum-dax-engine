@@ -1,0 +1,54 @@
+[package]
+name = "quantum_dax_engine"
+version = "0.1.0"
+edition = "2021"
+authors = ["Thomas Price"]
+license = "proprietary"
+description = "Quantum-DAX Engine: Delta-State Cognitive Control for Quantum PCs"
+readme = "README.md"
+repository = "https://github.com/<your-account>/Quantum-DAX-Engine"
+keywords = ["quantum", "dax", "delta-state", "qec", "drift", "roundabout"]
+categories = ["science", "algorithms", "simulation"]
+
+[lib]
+name = "quantum_dax_engine"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.12", features = ["json", "blocking"] }
+tokio = { version = "1.37", features = ["rt-multi-thread", "macros"] }
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.11"
+
+# Optional: async Python bridge
+pyo3 = { version = "0.21", optional = true, features = ["extension-module"] }
+
+[features]
+default = []
+python_bridge = ["pyo3"]
+
+[dev-dependencies]
+rand = "0.8"
+tempfile = "3.10"
+
+# Only include Rust example files that actually exist
+[[example]]
+name = "mock_backend_demo"
+path = "examples/mock_backend_demo.rs"
+
+[[example]]
+name = "telemetry_dump"
+path = "examples/telemetry_dump.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
+debug = true
